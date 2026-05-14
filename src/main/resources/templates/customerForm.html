@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>CustomerInfo</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+	<header th:replace="~{header}"></header>
+	<hr>
+	<main>
+		<h3>ご注文商品</h3>
+		<span th:replace="cartItem"></span>
+		<hr>
+		<h3>お客様情報を入力してください</h3>
+		<form action="/order/confirm" method="post">
+			
+			<input type="hidden" name="name" th:value="${customer.name}">
+			<input type="hidden" name="address" th:value="${customer.address}">
+			<input type="hidden" name="tel" th:value="${customer.tel}">
+			<input type="hidden" name="email" th:value="${customer.email}">
+			<input type="hidden" name="password" th:value="${customer.password}">
+			
+			<table border="1">
+				<tr>
+					<th>お名前</th>
+					<td>
+						[[${customer.name}]]
+					</td>
+				</tr>
+				<tr>
+					<th>住所</th>
+					<td>
+						[[${customer.address}]]
+					</td>
+				</tr>
+				<tr>
+					<th>電話番号</th>
+					<td>
+						[[${customer.tel}]]
+					</td>
+				</tr>
+				<tr>
+					<th>e-mail</th>
+					<td>
+						[[${customer.email}]]
+					</td>
+				</tr>
+			</table>
+			<button>確認画面へ</button>
+		</form>
+	</main>
+	<hr>
+	<footer th:replace="~{footer}"></footer>
+</body>
+</html>
