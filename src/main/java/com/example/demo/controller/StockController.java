@@ -1,6 +1,7 @@
 package com.example.demo.controller;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -87,7 +88,33 @@ public class StockController {
 	        Model model
 	) {
 
+	    Item item = itemRepository.findById(id).orElse(null);
+
 	    Stock stock = stockRepository.findByItemId(id);
+	    int currentQty = (stock != null) ? stock.getQuantity() : 0;
+
+	    List<String> errors = new ArrayList<>();
+
+	    if (quantity == null || quantity <= 0) {
+	        errors.add("数量は1以上を入力してください。");
+	    }
+
+	    if ("DECREASE".equals(operationType) && quantity > currentQty) {
+	        errors.add("出庫数が現在の在庫数を超えています。");
+	    }
+
+	    if (!errors.isEmpty()) {
+	        model.addAttribute("item", item);
+	        model.addAttribute("stockQuantity", currentQty);
+	        model.addAttribute("errors", errors);
+
+	        List<StockDetail> history = stockDetailRepository
+	                .findByItemIdOrderByAlteredOnDesc(id);
+	        model.addAttribute("history", history);
+
+	        return "stockDetail";
+	    }
+
 	    if (stock == null) {
 	        stock = new Stock();
 	        stock.setItemId(id);
@@ -95,21 +122,10 @@ public class StockController {
 	    }
 
 	    int previous = stock.getQuantity();
-	    int change;
-
-	    // ★ 入庫・出庫の正しいロジック
-	    if (operationType.equals("INCREASE")) {
-	        change = quantity;  // 入庫はプラス
-	    } else {
-	        change = -quantity; // 出庫はマイナス
-	    }
+	    int change = operationType.equals("INCREASE") ? quantity : -quantity;
 
 	    int newQty = previous + change;
-
-	    // ★ 出庫で在庫がマイナスにならないようにする
-	    if (newQty < 0) {
-	        newQty = 0;
-	    }
+	    if (newQty < 0) newQty = 0;
 
 	    stock.setQuantity(newQty);
 	    stockRepository.save(stock);
@@ -127,7 +143,4 @@ public class StockController {
 
 	    return "redirect:/products/detail?id=" + id;
 	}
-
-
-
 }

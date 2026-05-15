@@ -59,7 +59,7 @@
 			<tr th:each="h : ${history}">
 				<td>[[${#temporals.format(h.alteredOn, 'yyyy年MM月dd日 HH時mm分ss秒')}]]</td>
 				<td th:text="${h.operationType == 'INCREASE' ? '入庫' : '出庫'}" th:classappend="${h.operationType == 'INCREASE' ? 'green' : 'red'}"></td>
-				<td th:text="${#numbers.abs(h.quantityChange)}" th:classappend="${h.operationType == 'INCREASE' ? 'green' : 'red'}"></td>
+				<td th:text="${h.quantityChange}" th:classappend="${h.operationType == 'INCREASE' ? 'green' : 'red'}"></td>
 				<td>[[${h.previousQuantity}]]</td>
 				<td>[[${h.newQuantity}]]</td>
 			</tr>

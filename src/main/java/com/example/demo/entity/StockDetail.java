@@ -8,6 +8,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
 import lombok.Data;
 
@@ -36,4 +37,15 @@ public class StockDetail {
 	
 	@Column(name="new_quantity")
 	private Integer newQuantity;
+	
+	@Transient
+	public Integer getAbsoluteQuantity() {
+	    if (this.quantityChange == null) {
+	        return 0;
+	    }
+	    return Math.abs(this.quantityChange);
+	}
+
+
 }
+
