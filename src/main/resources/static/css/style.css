@@ -59,3 +59,11 @@ button {
 button:hover {
 	background-color: #f1b2b2;
 }
+
+.red {
+	color: red;
+}
+
+.green{
+	color:green;
+}

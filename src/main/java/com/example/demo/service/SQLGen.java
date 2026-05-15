@@ -4,6 +4,7 @@ import org.springframework.data.jpa.domain.Specification;
 
 import com.example.demo.entity.Category;
 import com.example.demo.entity.Item;
+import com.example.demo.entity.Stock;
 
 public class SQLGen {
 
@@ -37,5 +38,11 @@ public class SQLGen {
 		return (root, query, cb) -> id == null
 				? null
 				: cb.equal(root.get("id"), id);
+	}
+	
+	public static Specification<Stock> stockHasQuantity(Integer quantity) {
+		return (root, query, cb) -> quantity == null
+				? null
+				: cb.equal(root.get("id"), quantity);
 	}
 }

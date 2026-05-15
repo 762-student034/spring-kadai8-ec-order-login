@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>商品一覧</title>
+	<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+	<header th:replace="~{header}"></header>
+	<hr>
+	<nav>
+	</nav>
+	<main>
+		<div th:if="${errors}">
+			<ul style="color:red;">
+				<li th:each="e : ${errors}" th:text="${e}"></li>
+			</ul>
+		</div>
+
+		<table>
+			<tr>
+				<th>商品ID</th>
+				<th>商品名</th>
+				<th>値段</th>
+				<th>在庫</th>
+			</tr>
+			<tr>
+				<td>[[${item.id}]]</td>
+				<td>[[${item.name}]]</td>
+				<td>[[${item.price}]]</td>
+				<td>[[${stockQuantity}]]</td>
+			</tr>
+		</table>
+
+		<form action="/products/detail/update" method="post">
+			<input type="hidden" name="id" th:value="${item.id}">
+			<select name="operationType">
+				<option value="INCREASE">入庫</option>
+				<option value="DECREASE">出庫</option>
+			</select>
+			<br>
+			<input type="number" name="quantity" placeholder="個数を入力してください"><br>
+			<button>送信</button>
+		</form>
+
+		<h3>在庫履歴</h3>
+
+		<table border="1">
+			<tr>
+				<th>日時</th>
+				<th>操作</th>
+				<th>変更量</th>
+				<th>変更前</th>
+				<th>変更後</th>
+			</tr>
+
+			<tr th:each="h : ${history}">
+				<td>[[${#temporals.format(h.alteredOn, 'yyyy年MM月dd日 HH時mm分ss秒')}]]</td>
+				<td th:text="${h.operationType == 'INCREASE' ? '入庫' : '出庫'}" th:classappend="${h.operationType == 'INCREASE' ? 'green' : 'red'}"></td>
+				<td th:text="${#numbers.abs(h.quantityChange)}" th:classappend="${h.operationType == 'INCREASE' ? 'green' : 'red'}"></td>
+				<td>[[${h.previousQuantity}]]</td>
+				<td>[[${h.newQuantity}]]</td>
+			</tr>
+
+		</table>
+
+	</main>
+	<hr>
+	<footer th:replace="~{footer}"></footer>
+</body>
+
+</html>

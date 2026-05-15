@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>商品一覧</title>
+	<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+	<header th:replace="~{header}"></header>
+	<hr>
+	<nav>
+		<a href="/stock">全商品</a>
+	</nav>
+
+	<main>
+		<table>
+			<tr>
+				<th>商品ID</th>
+				<th>商品名</th>
+				<th>値段</th>
+				<th>在庫</th>
+			</tr>
+			<tr th:each="item:${items}">
+				<td>[[${item.id}]]</td>
+				<td>
+					[[${item.name}]]
+				</td>
+				<td>[[${item.price}]]</td>
+				<td th:text="${stockMap[item.id] != null ? stockMap[item.id] : 0}"></td>
+				<td>
+					<form action="/products/detail" method="get">
+						<input type="hidden" name="id" th:value="${item.id}">
+						<button>入出庫</button>
+					</form>
+				</td>
+			</tr>
+		</table>
+	</main>
+	<hr>
+	<footer th:replace="~{footer}"></footer>
+</body>
+
+</html>
